@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>n8n snippets tests</title>
+<body style="font:14px ui-monospace,monospace;background:#111;color:#ddd;padding:16px">
+<pre id="out">running…</pre>
+<script src="../snippets/find-invoice-date.js"></script>
+<script src="../snippets/find-invoice-number.js"></script>
+<script src="../snippets/clean-file-name.js"></script>
+<script src="../snippets/score-match.js"></script>
+<script src="cases.js"></script>
+<script>
+  let failed = 0, lines = [];
+  for (const [name, fn, expected] of CASES) {
+    let actual;
+    try { actual = fn(); } catch (e) { actual = "threw " + e.message; }
+    const ok = actual === expected;
+    if (!ok) failed++;
+    lines.push((ok ? "ok   " : "FAIL ") + name + (ok ? "" : "  expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual)));
+  }
+  lines.push("", (CASES.length - failed) + "/" + CASES.length + " passed");
+  document.getElementById("out").textContent = lines.join("\n");
+  console.log("TESTS " + (CASES.length - failed) + "/" + CASES.length + (failed ? " FAILED: " + lines.filter((l) => l.startsWith("FAIL")).join(" | ") : ""));
+</script>
+</body>
